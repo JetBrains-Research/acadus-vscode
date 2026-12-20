@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting#: Acadus</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<div class="page">
+<nav class="rail" aria-label="Documentation">
+  <a class="brand" href="index.html"><span class="word">Acadus<span>.</span></span><span class="sub">VS Code extension 0.1.0 docs</span></a>
+  <a class="nav" href="index.html"><span class="n">01</span><span class="w">Overview</span></a>
+  <a class="nav" href="getting-started.html"><span class="n">02</span><span class="w">Getting started</span></a>
+  <a class="nav" href="concepts.html"><span class="n">03</span><span class="w">Concepts</span></a>
+  <a class="nav" href="artifacts.html"><span class="n">04</span><span class="w">Artifacts</span></a>
+  <a class="nav" href="running.html"><span class="n">05</span><span class="w">Running producers</span></a>
+  <a class="nav" href="experiments.html"><span class="n">06</span><span class="w">Experiments</span></a>
+  <a class="nav" href="manifest.html"><span class="n">07</span><span class="w">Manifest</span></a>
+  <a class="nav" href="manuscript.html"><span class="n">08</span><span class="w">Manuscript</span></a>
+  <a class="nav" href="templates.html"><span class="n">09</span><span class="w">Templates</span></a>
+  <a class="nav" href="overleaf.html"><span class="n">10</span><span class="w">Overleaf</span></a>
+  <a class="nav" href="references.html"><span class="n">11</span><span class="w">References</span></a>
+  <a class="nav" href="knowledge-base.html"><span class="n">12</span><span class="w">Knowledge base</span></a>
+  <a class="nav" href="ideation.html"><span class="n">13</span><span class="w">Ideas and results</span></a>
+  <a class="nav" href="implementation.html"><span class="n">14</span><span class="w">Implementation</span></a>
+  <a class="nav" href="ai-rewrites.html"><span class="n">15</span><span class="w">AI rewrites</span></a>
+  <a class="nav" href="agents.html"><span class="n">16</span><span class="w">Agents</span></a>
+  <a class="nav" href="settings.html"><span class="n">17</span><span class="w">Settings</span></a>
+  <a class="nav" href="troubleshooting.html" aria-current="page"><span class="n">18</span><span class="w">Troubleshooting</span></a>
+  <a class="nav" href="coming-from-pycharm.html"><span class="n">19</span><span class="w">Coming from PyCharm</span></a>
+  <div class="rail-foot"><a href="https://github.com/JetBrains-Research/acadus">Acadus for PyCharm</a><br><a href="https://github.com/JetBrains-Research/acadus-vscode">source on GitHub</a><br>Apache 2.0 licensed</div>
+</nav>
+<main>
+  <article class="doc">
+    <div class="eyebrow"><b>Troubleshooting</b><span>docs/user/troubleshooting.md</span></div>
+    <h1 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" title="Permanent link">#</a></h1>
+<h2 id="why-is-this-stale">Why is this stale?<a class="anchor" href="#why-is-this-stale" title="Permanent link">#</a></h2>
+<p>Right-click a producer or an artifact in the <strong>Provenance</strong> view, or a stale item in the <strong>Issues</strong> view, and
+choose <strong>Explain Freshness</strong>, or run <strong>Acadus: Explain Freshness…</strong> and pick the producer. A form opens with
+each of the producer's artifacts and its staleness reason (a binding that shows an old value appears as a
+value mismatch), whether the recorded and current inputs hash match, and the current hash of every input.
+Clicking an issue opens the first place in the manuscript that uses the artifact. When nothing uses it, it opens the artifact's output file or its producer's script, and a manifest problem opens the manifest. <a href="concepts.html#staleness">Concepts</a> lists the reasons.</p>
+<p>A project that was last run in PyCharm can show artifacts as changed although nothing changed. Version 1
+fingerprints contain the PyCharm interpreter's path, which VS Code cannot reproduce. The form says so and
+offers <strong>Regenerate</strong>, which records a version 2 fingerprint; see <a href="coming-from-pycharm.html">Coming from PyCharm</a>.</p>
+<h2 id="where-the-logs-are">Where the logs are<a class="anchor" href="#where-the-logs-are" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A producer run's metadata, stdout, and stderr</td>
+<td><code>.acadus/runs/&lt;producer&gt;-&lt;timestamp&gt;.json</code>, <code>.out</code>, <code>.err</code>; the <strong>Runs</strong> view and <strong>Acadus: Open Run Logs</strong> open them</td>
+</tr>
+<tr>
+<td>Acadus's own log</td>
+<td><strong>Acadus: Show Log</strong>, the <code>Acadus</code> channel of the Output panel. Every notification is written there too, and the startup steps log their order</td>
+</tr>
+<tr>
+<td>The LaTeX compilation log</td>
+<td><code>&lt;root&gt;.log</code>, next to the root document; <strong>Show log</strong> in the compile notification opens it</td>
+</tr>
+<tr>
+<td>LaTeX errors with a line</td>
+<td>The Problems panel, under the source <code>Acadus LaTeX</code></td>
+</tr>
+<tr>
+<td>Problems in the manifest and the graph</td>
+<td>The Problems panel on <code>.acadus/manifest.yaml</code>, source <code>Acadus</code></td>
+</tr>
+<tr>
+<td>Agent job records</td>
+<td><code>.acadus/agent-jobs/&lt;job id&gt;.json</code></td>
+</tr>
+<tr>
+<td>Knowledge base runs</td>
+<td><code>.acadus-kb/runs/</code> inside the knowledge base folder</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-problems">Common problems<a class="anchor" href="#common-problems" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing happens when a command runs</td>
+<td>Open <strong>Acadus: Show Log</strong> and look for the command's name. Commands that need a project say so when the window has no folder with <code>.acadus/manifest.yaml</code>; run <strong>Acadus: Initialize Research Project…</strong> first. A command that threw shows its error in a notification</td>
+</tr>
+<tr>
+<td>The Acadus view says nothing about the project</td>
+<td>The folder has no <code>.acadus/manifest.yaml</code>. Run <strong>Acadus: Initialize Research Project…</strong>, or open the folder that holds the manifest. A bare <code>.acadus</code> folder does not count as a project</td>
+</tr>
+<tr>
+<td>Stale status does not update after regenerating</td>
+<td>Run <strong>Acadus: Reindex Provenance Graph</strong>; it rebuilds the graph from the manifest, run records, and <code>.tex</code> files</td>
+</tr>
+<tr>
+<td>The manifest shows a problem in the Problems panel</td>
+<td>The entry sits on the line of the producer or artifact it names. Fix the line and save; the entry disappears at the next rebuild</td>
+</tr>
+<tr>
+<td>The PDF preview is blank</td>
+<td>Compile first (<strong>Acadus: Compile Manuscript</strong>). Check that <code>latexmk</code> or your engine is on <code>PATH</code>; <strong>Acadus: Validate LaTeX Toolchain</strong> checks it</td>
+</tr>
+<tr>
+<td>No compile starts when the folder opens</td>
+<td>The compile at startup runs only when the root document has no PDF, <code>acadus.latex.pdfSync</code> is not <code>off</code>, and a LaTeX engine is installed. The <code>Acadus</code> log says which condition failed</td>
+</tr>
+<tr>
+<td>Compile fails with "Biber could not start" (macOS)</td>
+<td>TeX Live's universal biber unpacks itself with <code>lipo -extract_family</code>, which Xcode 27's lipo rejects. With the <code>latexmk</code> engine, Acadus makes a thin copy of biber once (<code>~/Library/Caches/Acadus/biber/</code>), checks that it runs, and compiles with it; a <code>.latexmkrc</code> that sets <code>$biber</code> still takes precedence. If the notification says Acadus could not work around it, the reason follows</td>
+</tr>
+<tr>
+<td>Compile fails with "Biber failed" or "BibTeX failed"</td>
+<td>The bibliography step failed, so the PDF's citations are undefined. The message quotes the tool's error; the full story is in <code>&lt;root&gt;.blg</code></td>
+</tr>
+<tr>
+<td>SyncTeX does nothing</td>
+<td>Check that <code>synctex</code> is on <code>PATH</code> (<code>synctex help</code>) and recompile with Acadus, which passes <code>-synctex=1</code></td>
+</tr>
+<tr>
+<td>A program is not found although it works in your terminal</td>
+<td>VS Code gives the extension host the environment it resolved when it started. Start VS Code from a terminal (<code>code .</code>) or restart it after changing your shell profile. With remote development, install the program on the remote machine</td>
+</tr>
+<tr>
+<td>Acadus starts no programs and ignores executable paths</td>
+<td>The workspace is not trusted. Run <strong>Workspaces: Manage Workspace Trust</strong></td>
+</tr>
+<tr>
+<td>acadus-exp is not found</td>
+<td>Run <strong>Acadus: Detect acadus-exp</strong> to see where Acadus looked, then <strong>Acadus: Install acadus-exp</strong>, or set <code>acadus.runner.acadusExpExecutable</code>. <strong>Use the built-in runner</strong> in the notification switches this project to the local runner</td>
+</tr>
+<tr>
+<td>Every rewrite falls back to substitution</td>
+<td>With <code>claude-cli</code>, check that <code>claude</code> is on <code>PATH</code> and logged in; <strong>Acadus: Check Agent Engine…</strong> runs a real headless prompt. With <code>http</code>, run <strong>Acadus: Test AI Rewrite Connection</strong>. The notification says which it is</td>
+</tr>
+<tr>
+<td>An agent does not see the <code>acadus_*</code> tools</td>
+<td>Run <strong>Acadus: Connect Agents</strong>, then restart the agent session. Codex reads the token from <code>ACADUS_MCP_TOKEN</code>, so start it in a VS Code terminal of the window or set the variable yourself; see <a href="agents.html">Agents</a></td>
+</tr>
+<tr>
+<td>Long agent calls time out</td>
+<td>Regenerating, compiling, migrating, and syncing can take minutes; raise the client's tool timeout (Claude Code reads <code>MCP_TOOL_TIMEOUT</code>, in milliseconds)</td>
+</tr>
+<tr>
+<td>Pull or push to Overleaf asks for a token again</td>
+<td>Overleaf tokens are VS Code secrets and are not shared with PyCharm. Run <strong>Acadus: Connect to Overleaf…</strong> once</td>
+</tr>
+<tr>
+<td>A knowledge base problem</td>
+<td>See <a href="knowledge-base.html#troubleshooting">Knowledge base</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="known-limitations">Known limitations<a class="anchor" href="#known-limitations" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Includes are resolved statically</td>
+<td><code>\include{}</code>, <code>\input{}</code>, <code>\subfile{}</code>, and <code>\import{}</code> are followed as written; computed paths or includes inside complex conditionals may be missed. The compile check errs toward compiling too often, never too rarely</td>
+</tr>
+<tr>
+<td>Hidden folders are not searched for <code>.tex</code> files</td>
+<td>The list of <code>.tex</code> files leaves out what <code>files.exclude</code> and <code>search.exclude</code> hide, and <code>node_modules</code>, virtual environments and <code>.git</code></td>
+</tr>
+<tr>
+<td>Rewrites see one sentence</td>
+<td>The model sees only the sentence with the value. The setting <code>acadus.ai.context</code> has no effect in the regeneration flow, in the plugin as well (<a href="ai-rewrites.html">AI rewrites</a>)</td>
+</tr>
+<tr>
+<td>SyncTeX highlights can be a line off</td>
+<td>The band covers the box that SyncTeX reports for the caret line, so it can sit a line or so away from the text you expect</td>
+</tr>
+<tr>
+<td>Pending reviews live in memory</td>
+<td>Proposed rewrites, Overleaf conflicts, and template migrations started by an agent are lost when VS Code restarts; regenerating, pulling, or preparing again recreates them</td>
+</tr>
+<tr>
+<td>Virtual workspaces are not supported</td>
+<td>Acadus needs files on disk and local processes. Remote development over SSH, WSL, and containers works, since the extension runs on the remote machine</td>
+</tr>
+<tr>
+<td>Closing a review tab discards it</td>
+<td>The review editor counts a closed tab as <strong>Discard</strong> and writes nothing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="questions">Questions<a class="anchor" href="#questions" title="Permanent link">#</a></h2>
+<p><strong>Can I use Acadus without an API key?</strong> Yes. The default Claude Code CLI backend needs none, and without any
+backend rewrites fall back to replacing the number. Provenance tracking works the same either way.</p>
+<p><strong>Can I use a local model?</strong> Yes: the <code>http</code> backend pointed at a local Ollama or LM Studio endpoint, with any
+non-empty API key. See <a href="ai-rewrites.html#endpoints">AI rewrites</a>. The <code>vscode-lm</code> engine can also use a language
+model that another VS Code extension offers, for completion jobs.</p>
+<p><strong>What if I delete <code>.acadus/graph.json</code>?</strong> Acadus rebuilds the graph from the manifest at the next start. The
+fingerprints are lost, so every artifact shows as never produced until it is regenerated.</p>
+<p><strong>Does the extension work with LaTeX Workshop installed?</strong> Acadus does not replace it and needs no
+other extension. Acadus binds <code>Cmd+Shift+B</code>, <code>Cmd+I</code>, <code>Cmd+U</code> and <code>Cmd+Alt+Shift+R</code> (<code>Ctrl</code> on Windows and
+Linux) in LaTeX editors, so check the Keyboard Shortcuts editor for clashes. Both can compile; set
+<code>acadus.latex.pdfSync</code> to <code>off</code> to stop Acadus from compiling by itself (<strong>Acadus: Compile Manuscript</strong>
+still works).</p>
+<p><strong>Is Acadus on the Marketplace?</strong> No. It is an internal JetBrains Research tool, released as a VSIX on
+GitHub; see <a href="getting-started.html#2-install">Getting started</a>.</p>
+  </article>
+  <nav class="pager"><a href="settings.html"><span>previous</span>Settings</a><a href="coming-from-pycharm.html" style="text-align:right"><span>next</span>Coming from PyCharm</a></nav>
+</main>
+</div>
+</body>
+</html>

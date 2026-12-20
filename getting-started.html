@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started#: Acadus</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<div class="page">
+<nav class="rail" aria-label="Documentation">
+  <a class="brand" href="index.html"><span class="word">Acadus<span>.</span></span><span class="sub">VS Code extension 0.1.0 docs</span></a>
+  <a class="nav" href="index.html"><span class="n">01</span><span class="w">Overview</span></a>
+  <a class="nav" href="getting-started.html" aria-current="page"><span class="n">02</span><span class="w">Getting started</span></a>
+  <a class="nav" href="concepts.html"><span class="n">03</span><span class="w">Concepts</span></a>
+  <a class="nav" href="artifacts.html"><span class="n">04</span><span class="w">Artifacts</span></a>
+  <a class="nav" href="running.html"><span class="n">05</span><span class="w">Running producers</span></a>
+  <a class="nav" href="experiments.html"><span class="n">06</span><span class="w">Experiments</span></a>
+  <a class="nav" href="manifest.html"><span class="n">07</span><span class="w">Manifest</span></a>
+  <a class="nav" href="manuscript.html"><span class="n">08</span><span class="w">Manuscript</span></a>
+  <a class="nav" href="templates.html"><span class="n">09</span><span class="w">Templates</span></a>
+  <a class="nav" href="overleaf.html"><span class="n">10</span><span class="w">Overleaf</span></a>
+  <a class="nav" href="references.html"><span class="n">11</span><span class="w">References</span></a>
+  <a class="nav" href="knowledge-base.html"><span class="n">12</span><span class="w">Knowledge base</span></a>
+  <a class="nav" href="ideation.html"><span class="n">13</span><span class="w">Ideas and results</span></a>
+  <a class="nav" href="implementation.html"><span class="n">14</span><span class="w">Implementation</span></a>
+  <a class="nav" href="ai-rewrites.html"><span class="n">15</span><span class="w">AI rewrites</span></a>
+  <a class="nav" href="agents.html"><span class="n">16</span><span class="w">Agents</span></a>
+  <a class="nav" href="settings.html"><span class="n">17</span><span class="w">Settings</span></a>
+  <a class="nav" href="troubleshooting.html"><span class="n">18</span><span class="w">Troubleshooting</span></a>
+  <a class="nav" href="coming-from-pycharm.html"><span class="n">19</span><span class="w">Coming from PyCharm</span></a>
+  <div class="rail-foot"><a href="https://github.com/JetBrains-Research/acadus">Acadus for PyCharm</a><br><a href="https://github.com/JetBrains-Research/acadus-vscode">source on GitHub</a><br>Apache 2.0 licensed</div>
+</nav>
+<main>
+  <article class="doc">
+    <div class="eyebrow"><b>Getting started</b><span>docs/user/getting-started.md</span></div>
+    <h1 id="getting-started">Getting started<a class="anchor" href="#getting-started" title="Permanent link">#</a></h1>
+<p>This page takes you from installing the extension to a regenerated value and a
+compiled PDF, in about ten minutes.</p>
+<h2 id="1-requirements">1. Requirements<a class="anchor" href="#1-requirements" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code 1.101 or later, with a folder on disk (local, or remote over SSH, WSL, or a container)</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>A Python interpreter for the project; the Python extension (<code>ms-python.python</code>) is optional and lets you pick it per folder</td>
+<td>Running producers</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Recording the commit behind each result</td>
+</tr>
+<tr>
+<td>A TeX distribution (TeX Live 2022 or later, MacTeX, or MiKTeX) with <code>latexmk</code> and <code>synctex</code></td>
+<td>Compiling, the PDF preview, SyncTeX</td>
+</tr>
+<tr>
+<td>The Claude Code CLI (<code>claude</code>), logged in</td>
+<td>Prose rewrites, template migration</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JetBrains-Research/acadus-exp">acadus-exp</a> (optional)</td>
+<td>Running producers on a remote target, runs that outlive the editor, and experiments; see <a href="running.html">Running producers</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/JetBrains-Research/acadus-kb">acadus-kb</a> 1.1.0 or later, 2.0.0 for servers and subscriptions (optional)</td>
+<td>A knowledge base of the project's papers, and shared ones on an org server; see <a href="knowledge-base.html">Knowledge base</a></td>
+</tr>
+</tbody>
+</table>
+<p>The optional acadus-exp helper (<code>acadus_exp.artifact</code>) needs Python 3.12 or later.</p>
+<p>No other extension is required. The editor features work on <code>.tex</code> files in a
+folder that has <code>.acadus/manifest.yaml</code>. The entries in the editor context menu
+and the formatting keys apply to files whose language id is <code>latex</code>.</p>
+<p>Agents use the <code>acadus_*</code> tools through an MCP server that the extension runs
+itself; see <a href="agents.html">Agents</a>.</p>
+<p>Acadus runs in the workspace extension host. With remote development, every
+program it starts (Python, <code>latexmk</code>, <code>git</code>, <code>claude</code>, <code>acadus-exp</code>) runs on the
+remote machine, so install them there. In a workspace you have not trusted,
+Acadus reads the project but starts no programs and ignores the settings that
+choose which programs to run, until you trust the workspace.</p>
+<h2 id="2-install">2. Install<a class="anchor" href="#2-install" title="Permanent link">#</a></h2>
+<p>Acadus is an internal tool and is not on the Marketplace; each release attaches
+the extension package to its GitHub release.</p>
+<ol>
+<li>Download <code>acadus-&lt;version&gt;.vsix</code> from the
+   <a href="https://github.com/JetBrains-Research/acadus-vscode/releases">releases page</a>.</li>
+<li>Open the Extensions view, click the <code>...</code> menu, choose <strong>Install from
+   VSIX…</strong>, and select the file. From a terminal, <code>code --install-extension
+   acadus-&lt;version&gt;.vsix</code> does the same.</li>
+</ol>
+<p>To build it yourself, run <code>npm install</code> and <code>npm run package</code> in the repository;
+the package ends up in <code>artifacts/acadus-&lt;version&gt;.vsix</code>.</p>
+<p>There is no setup wizard. The <strong>Acadus</strong> icon in the Activity Bar is always
+there; in a folder without an Acadus project, its Provenance view offers
+<strong>Initialize Research Project</strong>, an import of PyCharm settings, the <strong>Get
+Started</strong> walkthrough, and a link to these pages. Run <strong>Acadus: Get Started</strong> to
+open the walkthrough, which covers the steps below and has steps for the AI backend and its key, the LaTeX toolchain, the
+Overleaf token and a knowledge base. The Overleaf and knowledge base steps are marked done when the connection or the
+knowledge base exists. The walkthrough opens only when you ask for it. Choose the AI backend, the
+LaTeX engine, and the runner in the Settings editor (search <code>acadus</code>, or
+<code>@ext:JetBrains-Research.acadus</code>); <a href="settings.html">Settings</a> lists every key. To
+store an API key for the HTTP rewrite backend, run <strong>Acadus: Set AI Rewrite API
+Key…</strong>; the key goes to the system keychain, never to a settings file.</p>
+<p><strong>Acadus: Validate LaTeX Toolchain</strong> checks that your LaTeX engine is on <code>PATH</code> and shows its version; when it
+is missing, the notification offers <strong>Install LaTeX…</strong>, which opens the download page for your system.
+To check SyncTeX, run <code>synctex help</code> in a terminal; if it prints its usage,
+forward and inverse sync will work.</p>
+<p>Opening a project that you already use in PyCharm works as it is: <code>.acadus/</code>,
+<code>acadus.conf</code>, <code>CLAUDE.md</code>, and <code>.claude/</code> are shared and unchanged. The IDE
+settings are not shared. <strong>Acadus: Import Settings from PyCharm…</strong> reads
+<code>.idea/acadus.xml</code> and <code>.idea/acadus-runner.xml</code> once, shows what it would set,
+and writes VS Code workspace settings after you confirm; secrets are never
+imported. A notification offers it once when those files exist and the folder has no Acadus settings in VS Code yet. See
+<a href="coming-from-pycharm.html">Coming from PyCharm</a>.</p>
+<h2 id="3-initialize-the-project">3. Initialize the project<a class="anchor" href="#3-initialize-the-project" title="Permanent link">#</a></h2>
+<p>Run <strong>Acadus: Initialize Research Project…</strong> from the Command Palette (or click
+it in the Provenance view of a folder without a project). With several folders
+open, it asks which one. A form opens with the manuscript folder, the paper
+template, and checkboxes for an example producer, <code>git init</code>, the acadus-exp
+line in <code>requirements.txt</code>, and Overleaf. It creates, where missing:</p>
+<ul>
+<li><code>.acadus/manifest.yaml</code> and <code>.acadus/acadus.conf</code>;</li>
+<li>the <code>data/</code>, <code>scripts/</code>, <code>results/</code>, and <code>figures/</code> folders;</li>
+<li>the manuscript folder with <code>acadus.sty</code> and either a plain <code>main.tex</code> or a
+  venue template (<a href="templates.html">Templates</a>);</li>
+<li>a <code>CLAUDE.md</code> section and <code>.claude/skills/acadus/SKILL.md</code>, which teach AI
+  agents the binding conventions and the <code>acadus_*</code> tools;</li>
+<li><code>.gitignore</code> entries and, if you choose, the acadus-exp line in
+  <code>requirements.txt</code>, an example producer, and <code>git init</code>.</li>
+</ul>
+<p>The form previews which files it will create (<code>+</code>), which it will extend (<code>~</code>),
+and which are already there (<code>=</code>), and updates the list as you change an option.
+Running it again overwrites nothing. When it finishes, a notification says how
+many items were created and skipped, <code>main.tex</code> opens, and a compile starts.</p>
+<p>The result looks like this:</p>
+<pre><code>your-project/
+├── .acadus/
+│   ├── manifest.yaml           producers and artifacts
+│   ├── acadus.conf             project configuration (HOCON)
+│   ├── graph.json              provenance cache, rebuildable
+│   └── runs/                   one record per producer run
+├── .claude/                    agent skills and settings
+├── CLAUDE.md                   agent instructions
+├── acadus-values.tex           generated values
+├── data/  scripts/  results/  figures/
+└── paper/
+    ├── acadus.sty              the companion LaTeX package
+    └── main.tex
+</code></pre>
+<h2 id="4-register-a-producer">4. Register a producer<a class="anchor" href="#4-register-a-producer" title="Permanent link">#</a></h2>
+<p>Right-click your Python script in the Explorer and choose <strong>Register as Producer</strong>,
+or run <strong>Acadus: Register as Producer</strong> from the Command Palette with
+the script active (with no Python file active, a file picker asks for the script). The form lists the output-writing calls it found (<code>savefig</code>,
+<code>to_csv</code>, <code>json.dump</code>, and similar). Check the ones to declare and adjust each
+id, kind, and path. A value artifact also needs a selector into its output file,
+such as <code>$.accuracy</code>, or it renders nothing. <a href="artifacts.html">Artifacts</a> covers the
+other ways to declare them.</p>
+<h2 id="5-bind-a-value-in-the-manuscript">5. Bind a value in the manuscript<a class="anchor" href="#5-bind-a-value-in-the-manuscript" title="Permanent link">#</a></h2>
+<p>In a <code>.tex</code> file, replace a number that comes from the script with
+<code>\acadusvalue{&lt;artifact id&gt;}</code>, for example <code>\acadusvalue{accuracy}</code>. Bind a
+figure by putting <code>% acadus:figure id=&lt;artifact id&gt;</code> on the line before its
+<code>\includegraphics</code>. See <a href="manuscript.html">Manuscript</a>.</p>
+<h2 id="6-regenerate">6. Regenerate<a class="anchor" href="#6-regenerate" title="Permanent link">#</a></h2>
+<p>Run <strong>Acadus: Regenerate All Stale Artifacts</strong> from the Command Palette, or click
+the play button in the title of the Overview view.
+To regenerate one binding, put the caret on it and run <strong>Acadus: Regenerate and
+Propagate</strong>; the command appears in the Command Palette and the editor context
+menu while the caret is on a binding, and a stale binding also offers it as a
+quick fix.
+Acadus reruns the script, writes the new value into <code>acadus-values.tex</code>, and
+records the run. With nothing stale, it says so. The status bar item on the left
+shows <code>Acadus: N stale</code> while something is stale and <code>Acadus: N runs</code> while a
+producer runs; click it to open the Overview.</p>
+<h2 id="7-approve-the-rewrite">7. Approve the rewrite<a class="anchor" href="#7-approve-the-rewrite" title="Permanent link">#</a></h2>
+<p>Each proposed sentence opens as a diff in the editor, current text against
+proposed text, and a modal asks you to <strong>Approve</strong> or <strong>Reject</strong> it. An approved
+rewrite is applied as one undoable edit and the file is saved. The number is
+updated either way. A summary notification closes the run.</p>
+<h2 id="8-compile">8. Compile<a class="anchor" href="#8-compile" title="Permanent link">#</a></h2>
+<p>After propagation, with <strong>PDF sync</strong> at its default, a notification says the PDF
+is out of date. Click <strong>Compile now</strong>, or <strong>Always compile automatically</strong>, which
+sets <code>acadus.latex.pdfSync</code> to <code>auto</code> for this folder. You can also compile at any
+time with <strong>Acadus: Compile Manuscript</strong>, which is in the Command Palette and in
+the title bar of <code>.tex</code> editors. LaTeX errors with a line number appear in the
+Problems panel, and the result notification offers <strong>Open PDF</strong> when a PDF
+exists. <strong>Acadus: Open PDF Preview</strong> shows the PDF next to the source in Acadus's
+own viewer.</p>
+<h2 id="next">Next<a class="anchor" href="#next" title="Permanent link">#</a></h2>
+<ul>
+<li>Let an agent run the same loop: <a href="agents.html">Agents</a>.</li>
+<li>Keep the manuscript in Overleaf: <a href="overleaf.html">Overleaf</a>.</li>
+<li>Manage references from Zotero: <a href="references.html">References</a>.</li>
+<li>Start a knowledge base of the papers behind the project:
+  <a href="knowledge-base.html">Knowledge base</a>.</li>
+</ul>
+<h2 id="differences-from-pycharm">Differences from PyCharm<a class="anchor" href="#differences-from-pycharm" title="Permanent link">#</a></h2>
+<ul>
+<li>Installation is a VSIX file. There is no Welcome wizard and no New Project
+  entry; the <strong>Get Started</strong> walkthrough and the Settings editor replace the
+  wizard, and Initialize runs in the folder you have open.</li>
+<li>The <strong>Tools &gt; Acadus</strong> menu is the Command Palette (<code>Acadus: ...</code>) plus an
+  <strong>Acadus</strong> submenu in the Overview view's <code>...</code> menu.</li>
+<li>TeXiFy IDEA is not needed. Gutter markers, hover values, inlay hints, and the
+  regenerate quick fix are part of Acadus itself.</li>
+<li><strong>Acadus: Compile Manuscript</strong> is new; PyCharm compiles from banners and
+  notifications only.</li>
+<li>The Python interpreter comes from the Python extension's selection for the
+  folder, or <code>.venv</code> or <code>venv</code> in the project, not from the IDE's SDK.</li>
+<li>IDE settings are not shared with PyCharm; use the import command once.</li>
+</ul>
+  </article>
+  <nav class="pager"><a href="index.html"><span>previous</span>Overview</a><a href="concepts.html" style="text-align:right"><span>next</span>Concepts</a></nav>
+</main>
+</div>
+</body>
+</html>

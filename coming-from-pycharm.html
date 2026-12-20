@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming from PyCharm#: Acadus</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<div class="page">
+<nav class="rail" aria-label="Documentation">
+  <a class="brand" href="index.html"><span class="word">Acadus<span>.</span></span><span class="sub">VS Code extension 0.1.0 docs</span></a>
+  <a class="nav" href="index.html"><span class="n">01</span><span class="w">Overview</span></a>
+  <a class="nav" href="getting-started.html"><span class="n">02</span><span class="w">Getting started</span></a>
+  <a class="nav" href="concepts.html"><span class="n">03</span><span class="w">Concepts</span></a>
+  <a class="nav" href="artifacts.html"><span class="n">04</span><span class="w">Artifacts</span></a>
+  <a class="nav" href="running.html"><span class="n">05</span><span class="w">Running producers</span></a>
+  <a class="nav" href="experiments.html"><span class="n">06</span><span class="w">Experiments</span></a>
+  <a class="nav" href="manifest.html"><span class="n">07</span><span class="w">Manifest</span></a>
+  <a class="nav" href="manuscript.html"><span class="n">08</span><span class="w">Manuscript</span></a>
+  <a class="nav" href="templates.html"><span class="n">09</span><span class="w">Templates</span></a>
+  <a class="nav" href="overleaf.html"><span class="n">10</span><span class="w">Overleaf</span></a>
+  <a class="nav" href="references.html"><span class="n">11</span><span class="w">References</span></a>
+  <a class="nav" href="knowledge-base.html"><span class="n">12</span><span class="w">Knowledge base</span></a>
+  <a class="nav" href="ideation.html"><span class="n">13</span><span class="w">Ideas and results</span></a>
+  <a class="nav" href="implementation.html"><span class="n">14</span><span class="w">Implementation</span></a>
+  <a class="nav" href="ai-rewrites.html"><span class="n">15</span><span class="w">AI rewrites</span></a>
+  <a class="nav" href="agents.html"><span class="n">16</span><span class="w">Agents</span></a>
+  <a class="nav" href="settings.html"><span class="n">17</span><span class="w">Settings</span></a>
+  <a class="nav" href="troubleshooting.html"><span class="n">18</span><span class="w">Troubleshooting</span></a>
+  <a class="nav" href="coming-from-pycharm.html" aria-current="page"><span class="n">19</span><span class="w">Coming from PyCharm</span></a>
+  <div class="rail-foot"><a href="https://github.com/JetBrains-Research/acadus">Acadus for PyCharm</a><br><a href="https://github.com/JetBrains-Research/acadus-vscode">source on GitHub</a><br>Apache 2.0 licensed</div>
+</nav>
+<main>
+  <article class="doc">
+    <div class="eyebrow"><b>Coming from PyCharm</b><span>docs/user/coming-from-pycharm.md</span></div>
+    <h1 id="coming-from-pycharm">Coming from PyCharm<a class="anchor" href="#coming-from-pycharm" title="Permanent link">#</a></h1>
+<p>Acadus exists as a PyCharm plugin and as this VS Code extension. They share the project and differ in
+how the IDE is used. A project made with the plugin opens in VS Code and works at once. This page says
+what carries over, what does not, and what differs.</p>
+<h2 id="what-carries-over">What carries over<a class="anchor" href="#what-carries-over" title="Permanent link">#</a></h2>
+<p>Everything Acadus writes into the project is the same in both IDEs, byte for byte, and can be used by
+both on the same project:</p>
+<ul>
+<li><code>.acadus/manifest.yaml</code>, <code>.acadus/graph.json</code>, <code>.acadus/latex-state.json</code>, <code>.acadus/runs/</code>, <code>.acadus/jobs/</code>,
+  <code>.acadus/experiments/</code>, <code>.acadus/plans/</code>, <code>.acadus/implementations/</code>, <code>.acadus/agent-jobs/</code> and
+  <code>.acadus/overleaf-shadow/</code></li>
+<li><code>.acadus/acadus.conf</code> and <code>~/.acadus/acadus.conf</code></li>
+<li>the generated values file (<code>acadus-values.tex</code> by default), <code>acadus.sty</code>, and the manuscript</li>
+<li><code>CLAUDE.md</code>, <code>.claude/skills/</code> and the project's acadus-kb knowledge base</li>
+</ul>
+<p>Run records and fingerprints follow the format that acadus-exp owns. A fingerprint the plugin wrote is
+read by the extension and the other way round, with one exception described below.</p>
+<h2 id="what-does-not-carry-over">What does not carry over<a class="anchor" href="#what-does-not-carry-over" title="Permanent link">#</a></h2>
+<p>IDE settings stay in the IDE. The extension never reads or writes <code>.idea/</code>, except for the one command
+below, and it cannot read the PyCharm password safe.</p>
+<table>
+<thead>
+<tr>
+<th>In PyCharm</th>
+<th>In VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application settings (<code>options/acadus.xml</code>, <code>acadus-runner.xml</code>)</td>
+<td>User settings, <code>acadus.*</code></td>
+</tr>
+<tr>
+<td>Project settings (<code>.idea/acadus.xml</code>, <code>.idea/acadus-runner.xml</code>)</td>
+<td>Workspace-folder settings in <code>.vscode/settings.json</code>, and workspace state</td>
+</tr>
+<tr>
+<td>Last synced Overleaf commit, onboarding progress, dismissed prompts, last target per producer</td>
+<td>Workspace state per folder</td>
+</tr>
+<tr>
+<td>API key, Overleaf tokens, acadus-kb token in the password safe</td>
+<td>VS Code secret storage. Enter each one again</td>
+</tr>
+</tbody>
+</table>
+<h2 id="import-settings-from-pycharm">Import Settings from PyCharm<a class="anchor" href="#import-settings-from-pycharm" title="Permanent link">#</a></h2>
+<p>Run <strong>Acadus: Import Settings from PyCharm…</strong> in a project that has <code>.idea/acadus.xml</code> or
+<code>.idea/acadus-runner.xml</code>. Acadus reads those two files, shows what it would set, and writes VS Code
+workspace settings and workspace state after you confirm. The import:</p>
+<ul>
+<li>adds and never overwrites: a value that VS Code already has, or that the workspace sets differently, is
+  skipped, so a second run reports that there is nothing to import;</li>
+<li>never writes <code>.idea</code>, and never imports a secret;</li>
+<li>flags paths that do not exist on this machine, such as a worktree folder, and imports them anyway;</li>
+<li>leaves out options that have no counterpart: the seeding flag, the compile-after-propagation option and
+  the TeXiFy suggestion flag.</li>
+</ul>
+<p>When a project has those files and no Acadus setting is set yet, a notification offers the import once,
+with the actions <strong>Review and Import</strong>, <strong>Not now</strong> and <strong>Don't Ask Again</strong>. The notification says that
+tokens and keys are not imported.</p>
+<p>For Overleaf, the import is not needed for the first sync: with no stored last synced commit, Acadus uses
+the HEAD of <code>.acadus/overleaf-shadow/</code> as the base, which the plugin leaves at the last synced commit.</p>
+<h2 id="what-differs">What differs<a class="anchor" href="#what-differs" title="Permanent link">#</a></h2>
+<p>Fingerprints recorded in PyCharm. A version 1 fingerprint contains the PyCharm interpreter's path (and for
+the oldest ones a LaTeX engine setting). The extension rebuilds that signature from the interpreter it
+finds, which is the Python extension's selected environment or a <code>.venv</code> or <code>venv</code> folder, so it
+usually does not match. Such artifacts show as changed, and Explain Freshness names the reason (a
+fingerprint recorded by another environment) and offers to regenerate. New fingerprints are version 2 and
+do not depend on the machine.</p>
+<p>Settings. User scope and workspace-folder scope replace the plugin's application and project levels. There is
+no seeding of project settings from application settings; a user value is the default of every project until
+it sets its own. Executable paths are machine-overridable, and in a workspace you have not trusted they are
+ignored and Acadus starts no programs.</p>
+<p>Where the plugin used a dialog or a tab:</p>
+<table>
+<thead>
+<tr>
+<th>In PyCharm</th>
+<th>In VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools &gt; Acadus menu</td>
+<td>The <strong>Acadus</strong> submenu in the Overview view's <code>...</code> menu, and the Command Palette (<code>Acadus: …</code>)</td>
+</tr>
+<tr>
+<td>Acadus tool window with tabs</td>
+<td>The Acadus view container in the Activity Bar: Overview, Provenance, Issues, Runs, Experiments, Zotero. The Knowledge Base and the trajectory are editor tabs</td>
+</tr>
+<tr>
+<td>Initialize, Register Producer, Declare Artifact, Explain Freshness, Skill Registry dialogs</td>
+<td>Webview forms</td>
+</tr>
+<tr>
+<td>The partial accept diff</td>
+<td>The review editor, a webview with per-change Accept and Reject. It does not let you type into the current text; edit the file afterwards. Closing the tab discards</td>
+</tr>
+<tr>
+<td>Rewrite approval dialog</td>
+<td>A diff in the review editor to approve or reject as a whole</td>
+</tr>
+<tr>
+<td>Alt+Enter intentions (Declare as artifact, Regenerate and Propagate, Update to the latest result)</td>
+<td>Quick fixes and CodeLens (<code>Cmd+.</code> or <code>Ctrl+.</code>)</td>
+</tr>
+<tr>
+<td>Gutter markers, inspections and hover through TeXiFy</td>
+<td>Part of Acadus; no other extension is needed</td>
+</tr>
+<tr>
+<td>The IDE's PDF preview split</td>
+<td>Acadus's own PDF viewer with SyncTeX</td>
+</tr>
+<tr>
+<td>The IDE's MCP server</td>
+<td>The extension's own MCP server on <code>127.0.0.1</code> with a bearer token, one per window. <strong>Acadus: Connect Agents</strong> registers it for Claude Code</td>
+</tr>
+<tr>
+<td>F1 opens the page for the current tab</td>
+<td>F1 is the Command Palette. Each Acadus view has a help button in its title bar</td>
+</tr>
+<tr>
+<td>Compile from the banner and notifications only</td>
+<td><strong>Acadus: Compile Manuscript</strong> is also a command, and LaTeX errors with a line go to the Problems panel</td>
+</tr>
+<tr>
+<td>The Welcome wizard at first run</td>
+<td>The <strong>Get Started</strong> walkthrough (<strong>Acadus: Get Started</strong>), and welcome content in the Acadus view when a folder has no project</td>
+</tr>
+</tbody>
+</table>
+<p>The four formatting toggles keep their PyCharm keys, in LaTeX editors only: Ctrl or Cmd+Shift+B bold, Ctrl
+or Cmd+I italic, Ctrl or Cmd+U underline, and Ctrl or Cmd+Alt+Shift+R link. In <code>.tex</code> files Cmd+Shift+B
+therefore toggles bold and no longer runs the build task; Acadus has its own compile command. You can
+rebind any of them in the Keyboard Shortcuts editor.</p>
+<p>Behaviour that was fixed in the port, so it differs from the plugin:</p>
+<ul>
+<li>A push to Overleaf that finds a file changed on both sides sends nothing and says so, and the last
+  synced commit no longer advances past unresolved conflicts, so a later push cannot overwrite the Overleaf edit.</li>
+<li>A <code>zotero-references.json</code> with extra fields is read and kept, where the plugin read it as empty and
+  overwrote it.</li>
+<li>The last-run lookup of a producer matches the producer's id exactly. The plugin matched file names by
+  prefix and could pick another producer's record.</li>
+<li>Initialize reports what it created, not "Regenerated 0 producers".</li>
+<li>A cancelled compile stops <code>latexmk</code> and its children, and a time limit is reported as its own result.</li>
+<li>Propagate from Current Outputs asks for the producer when no binding is on the caret line, where the
+  plugin did nothing without an editor.</li>
+</ul>
+<p>New in VS Code, with no counterpart in the plugin: the <strong>vscode-lm</strong> agent engine for completion jobs on VS
+Code language models, the compile command, the Import Settings command, the Problems panel entries for
+the manifest, remote development (the extension runs on the remote machine), and workspace trust.</p>
+<h2 id="using-both-ides-on-one-project">Using both IDEs on one project<a class="anchor" href="#using-both-ides-on-one-project" title="Permanent link">#</a></h2>
+<p>You can. Both read and write the shared files, and both keep their own settings. Two cautions:</p>
+<ul>
+<li>Acadus in each IDE watches the files and rebuilds the graph when they change, so a run started in one
+  shows up in the other. Do not start the same producer from both at once.</li>
+<li>The tokens are separate. Sign in to Overleaf and to a knowledge base server once in each IDE.</li>
+</ul>
+  </article>
+  <nav class="pager"><a href="troubleshooting.html"><span>previous</span>Troubleshooting</a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The manuscript#: Acadus</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<div class="page">
+<nav class="rail" aria-label="Documentation">
+  <a class="brand" href="index.html"><span class="word">Acadus<span>.</span></span><span class="sub">VS Code extension 0.1.0 docs</span></a>
+  <a class="nav" href="index.html"><span class="n">01</span><span class="w">Overview</span></a>
+  <a class="nav" href="getting-started.html"><span class="n">02</span><span class="w">Getting started</span></a>
+  <a class="nav" href="concepts.html"><span class="n">03</span><span class="w">Concepts</span></a>
+  <a class="nav" href="artifacts.html"><span class="n">04</span><span class="w">Artifacts</span></a>
+  <a class="nav" href="running.html"><span class="n">05</span><span class="w">Running producers</span></a>
+  <a class="nav" href="experiments.html"><span class="n">06</span><span class="w">Experiments</span></a>
+  <a class="nav" href="manifest.html"><span class="n">07</span><span class="w">Manifest</span></a>
+  <a class="nav" href="manuscript.html" aria-current="page"><span class="n">08</span><span class="w">Manuscript</span></a>
+  <a class="nav" href="templates.html"><span class="n">09</span><span class="w">Templates</span></a>
+  <a class="nav" href="overleaf.html"><span class="n">10</span><span class="w">Overleaf</span></a>
+  <a class="nav" href="references.html"><span class="n">11</span><span class="w">References</span></a>
+  <a class="nav" href="knowledge-base.html"><span class="n">12</span><span class="w">Knowledge base</span></a>
+  <a class="nav" href="ideation.html"><span class="n">13</span><span class="w">Ideas and results</span></a>
+  <a class="nav" href="implementation.html"><span class="n">14</span><span class="w">Implementation</span></a>
+  <a class="nav" href="ai-rewrites.html"><span class="n">15</span><span class="w">AI rewrites</span></a>
+  <a class="nav" href="agents.html"><span class="n">16</span><span class="w">Agents</span></a>
+  <a class="nav" href="settings.html"><span class="n">17</span><span class="w">Settings</span></a>
+  <a class="nav" href="troubleshooting.html"><span class="n">18</span><span class="w">Troubleshooting</span></a>
+  <a class="nav" href="coming-from-pycharm.html"><span class="n">19</span><span class="w">Coming from PyCharm</span></a>
+  <div class="rail-foot"><a href="https://github.com/JetBrains-Research/acadus">Acadus for PyCharm</a><br><a href="https://github.com/JetBrains-Research/acadus-vscode">source on GitHub</a><br>Apache 2.0 licensed</div>
+</nav>
+<main>
+  <article class="doc">
+    <div class="eyebrow"><b>Manuscript</b><span>docs/user/manuscript.md</span></div>
+    <h1 id="the-manuscript">The manuscript<a class="anchor" href="#the-manuscript" title="Permanent link">#</a></h1>
+<p>Acadus works with LaTeX manuscripts. Values reach the document through a
+generated file and a macro, figures through a comment or an
+<code>\includegraphics</code> option, so propagation never edits the <code>.tex</code> files you
+write. This page covers bindings, the companion package, how the root
+document is found, compiling, and the PDF preview.</p>
+<h2 id="values">Values<a class="anchor" href="#values" title="Permanent link">#</a></h2>
+<p>Load the companion package in the preamble:</p>
+<pre><code class="language-latex">\usepackage{acadus}
+</code></pre>
+<p>and reference a value by its artifact id:</p>
+<pre><code class="language-latex">The model achieved an accuracy of \acadusvalue{accuracy}.
+</code></pre>
+<p>Propagation writes every bound value into the generated values file,
+<code>acadus-values.tex</code> by default, as a <code>\csname</code> definition:</p>
+<pre><code class="language-latex">\expandafter\def\csname acadus@accuracy\endcsname{92.34\%}
+\expandafter\def\csname acadus@f1_score\endcsname{0.891}
+</code></pre>
+<p><code>acadus.sty</code> loads <code>acadus-values.tex</code> when it exists, from the document's
+folder or one level up (which covers the <code>paper/</code> layout the templates use),
+and defines <code>\acadusvalue{id}</code>. Before the file exists, the macro prints
+<code>[acadus:id]</code>, so the document still compiles. The path is the
+<code>acadus.latex.generatedValuesPath</code> setting (workspace folder scope); with any
+other name or place, add <code>\input{&lt;path&gt;}</code> to the preamble yourself.</p>
+<h3 id="values-from-experiments">Values from experiments<a class="anchor" href="#values-from-experiments" title="Permanent link">#</a></h3>
+<p>A number from an <a href="experiments.html">experiment</a> is promoted from the Experiments
+view: Acadus declares a value artifact that reads
+<code>.acadus/experiments/&lt;id&gt;/aggregate.json</code> (selector
+<code>$.by_id.&lt;configuration&gt;.&lt;metric&gt;.&lt;statistic&gt;</code>) or a pinned run, and inserts
+<code>\acadusvalue{id}</code> at the caret. When more runs of that configuration finish
+later, the macro gets a warning with the quick fix <strong>Update to the latest
+result</strong>; see <a href="experiments.html#the-superseded-warning">the superseded warning</a>.</p>
+<h2 id="figures">Figures<a class="anchor" href="#figures" title="Permanent link">#</a></h2>
+<p><strong>Acadus: Bind as Figure</strong>, in the editor's context menu when the caret is on
+an <code>\includegraphics</code> line, lists the declared figure artifacts in a quick
+pick and adds a binding comment above the line:</p>
+<pre><code class="language-latex">% acadus:figure id=fig_loss
+\includegraphics{figures/loss.pdf}
+</code></pre>
+<p>or bind it with an option, which <code>acadus.sty</code> defines:</p>
+<pre><code class="language-latex">\includegraphics[width=\linewidth,acadus=fig_loss]{figures/loss.pdf}
+</code></pre>
+<p>Regeneration replaces the figure file on disk. Vector figures (PDF, PGF, EPS)
+work like any other. Agents bind figures with <code>acadus_bind_figure</code> and values
+by writing the macro.</p>
+<h2 id="ai-rewrites-and-latex">AI rewrites and LaTeX<a class="anchor" href="#ai-rewrites-and-latex" title="Permanent link">#</a></h2>
+<p>When a rewrite is proposed, math, commands, citations, and references are
+protected: the model only changes prose. See <a href="ai-rewrites.html">AI rewrites</a>.</p>
+<h2 id="root-documents">Root documents<a class="anchor" href="#root-documents" title="Permanent link">#</a></h2>
+<p>The PDF a <code>.tex</code> file belongs to is found in this order:</p>
+<ol>
+<li>the file's own <code>% !TEX root = ../main.tex</code> comment;</li>
+<li>the <code>acadus.latex.rootDocument</code> setting, when that file exists;</li>
+<li>the root whose <code>\include{}</code> and <code>\input{}</code> closure contains the file;</li>
+<li>the file itself, if it has a <code>\documentclass</code>.</li>
+</ol>
+<p>The manuscript's own root document, which Acadus compiles and uses to find the <code>.bib</code> file, is found project-wide: the
+<code>acadus.latex.rootDocument</code> setting when that file exists, then the first
+<code>% !TEX root</code> comment in the project, then the first <code>.tex</code> file with a
+<code>\documentclass</code>. The setting is a project-relative path, and an empty value
+means detection. The file walk skips what <code>files.exclude</code> and <code>search.exclude</code>
+hide.</p>
+<h2 id="compiling">Compiling<a class="anchor" href="#compiling" title="Permanent link">#</a></h2>
+<p><strong>Acadus: Compile Manuscript</strong> compiles the root document. In a project with
+a manifest it is in the Command Palette, in the editor title bar of LaTeX
+files, and in the Acadus menu. The engine is <code>acadus.latex.engine</code> (<code>latexmk</code>
+by default, or <code>pdflatex</code>, <code>xelatex</code>, <code>lualatex</code>), a user setting. The compile runs in the
+root document's folder under a progress notification with a Cancel button.
+Cancelling stops the engine and the programs it started.
+<code>acadus.execution.timeoutSeconds</code> (default 300) bounds a compile, and one
+that hits the limit reports <code>LaTeX timed out after N seconds</code>. One compile
+runs at a time per folder; a second request says so and does nothing.</p>
+<p>When the compile ends, a notification reports it:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Notification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF written, exit code 0</td>
+<td><code>LaTeX compiled successfully</code>, with <strong>Open PDF</strong></td>
+</tr>
+<tr>
+<td>PDF written, but TeX reported errors</td>
+<td>A warning, <code>LaTeX compiled with errors, PDF updated</code> (<code>LaTeX compiled with errors (N errors), PDF updated</code> when there are several), naming the first error, with <strong>Open PDF</strong></td>
+</tr>
+<tr>
+<td>No PDF, or a failed bibliography step</td>
+<td>An error, <code>LaTeX compilation failed</code>, with a one-line reason and <strong>Show log</strong>, which opens <code>&lt;root&gt;.log</code>; <strong>Open PDF</strong> is added when a PDF exists, for example after a failed bibliography step</td>
+</tr>
+</tbody>
+</table>
+<p>LaTeX errors and warnings with a known line also appear in the Problems panel
+under the source <code>Acadus LaTeX</code>, on the file TeX was reading (the root document
+when the log names no file of the project). They cover TeX errors, undefined
+references and citations, and overfull boxes. Each compile replaces the
+entries of the one before.</p>
+<p>Acadus also compiles by itself in a few cases: when a project opens without a
+PDF (unless PDF sync is <code>off</code> or no LaTeX engine is installed), after Initialize
+Research Project, after a template change is applied, and in <code>auto</code> PDF sync
+mode (see below).</p>
+<h2 id="the-pdf-preview">The PDF preview<a class="anchor" href="#the-pdf-preview" title="Permanent link">#</a></h2>
+<p><strong>Acadus: Open PDF Preview</strong>, or the preview button in the editor title bar of
+a <code>.tex</code> file, opens the root document's PDF in Acadus's own viewer beside the
+source. Until a PDF exists, the preview reads "No PDF yet. Compile to
+preview." A bar at the top says when the PDF is out of date with the
+propagated values, with a <strong>Compile</strong> button. The viewer has zoom out and zoom in buttons and a zoom
+list (25% to 400%, <strong>Fit width</strong>, <strong>Fit page</strong>), and reloads when the PDF changes on disk. A failed
+compile shows its log in place of the PDF.</p>
+<table>
+<thead>
+<tr>
+<th>PDF sync</th>
+<th>After a propagation, or a change to a <code>.tex</code> or <code>.sty</code> file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>off</code></td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>notify</code> (default)</td>
+<td>A notification with <strong>Compile now</strong>, shown once per distinct state of the sources</td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td>Compiles automatically</td>
+</tr>
+</tbody>
+</table>
+<p>The setting is <code>acadus.latex.pdfSync</code> (workspace folder scope). <strong>Always
+compile automatically</strong> in the notification switches the workspace to <code>auto</code>.
+Acadus decides that the PDF is current by comparing a hash of the root
+document's <code>.tex</code> files and the generated values file with the one recorded in
+<code>.acadus/latex-state.json</code> after the last successful compile. Agents compile
+with <code>acadus_compile_manuscript</code>, which returns errors and warnings with file
+and line.</p>
+<h2 id="synctex">SyncTeX<a class="anchor" href="#synctex" title="Permanent link">#</a></h2>
+<p>Moving the caret in a <code>.tex</code> file scrolls the PDF to the matching place and
+marks it with a yellow band that fades after about a second. Double-click in the PDF, or Ctrl or Cmd+click, to
+jump to the source line, opening a chapter file if that is where it is. Both
+need <code>synctex</code> on PATH, which TeX Live and MiKTeX include; Acadus compiles with
+<code>-synctex=1</code>. <strong>Acadus: SyncTeX Forward Search</strong> runs the source-to-PDF
+direction on demand.</p>
+<h2 id="editing-shortcuts">Editing shortcuts<a class="anchor" href="#editing-shortcuts" title="Permanent link">#</a></h2>
+<p>In LaTeX editors, and in the editor's context menu:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toggle Bold (<code>\textbf</code>)</td>
+<td>Ctrl/Cmd+Shift+B</td>
+</tr>
+<tr>
+<td>Toggle Italic (<code>\textit</code>)</td>
+<td>Ctrl/Cmd+I</td>
+</tr>
+<tr>
+<td>Toggle Underline (<code>\underline</code>)</td>
+<td>Ctrl/Cmd+U</td>
+</tr>
+<tr>
+<td>Toggle Link (<code>\href</code>)</td>
+<td>Ctrl/Cmd+Alt+Shift+R</td>
+</tr>
+</tbody>
+</table>
+<p>Ctrl or Cmd+Shift+B is also VS Code's <strong>Run Build Task</strong> key. In a LaTeX editor
+the bold toggle takes it, and it keeps its usual meaning in other editors.
+Rebind any of the four in the Keyboard Shortcuts editor (search "Acadus:
+Toggle"). Toggle Link asks for the URL in an input box.</p>
+<h2 id="editor-features">Editor features<a class="anchor" href="#editor-features" title="Permanent link">#</a></h2>
+<p>No other extension is needed. For files whose language is LaTeX, Acadus adds
+gutter markers on bindings that show fresh or stale, a hover with each bound
+value and where it comes from, inlay hints that show the value after
+<code>\acadusvalue{id}</code>, warnings in the Problems panel for stale or unknown
+artifacts, and the <strong>Regenerate and Propagate</strong> quick fix on a stale binding.</p>
+<h2 id="differences-from-pycharm">Differences from PyCharm<a class="anchor" href="#differences-from-pycharm" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Compile Manuscript</strong> is new. The plugin compiles only from the banner,
+  notifications and the automatic modes, and shows no errors in a problem list.</li>
+<li>The PDF preview is a viewer in a side panel that you open. VS Code cannot hide
+  its text editor, so the plugin's split editor has no equivalent.</li>
+<li>No other extension is needed for the editor features. The plugin needs TeXiFy
+  IDEA for markers, hints and inspections, so the install suggestion is gone.</li>
+<li>On open, a missing PDF is compiled only when PDF sync is not <code>off</code> and a LaTeX
+  engine is installed.</li>
+<li>Cancelling a compile stops it, and a timeout is its own result. In the plugin
+  the process runs on until the timeout.</li>
+<li>A comment <code>% acadus:figure id=...</code> binds the next <code>\includegraphics</code> whether
+  or not it has options. The plugin lost the binding when an <code>\includegraphics</code>
+  without options came later in the file.</li>
+<li>A backslash in a value is written as <code>\textbackslash</code>. The plugin wrote
+  <code>\textbackslash\{\}</code>, which printed as <code>\{}</code>. Values files from the plugin stay
+  readable.</li>
+<li>Paragraph boundaries for rewrites accept CRLF line breaks and blank lines that
+  hold spaces.</li>
+<li>The PDF is current when the hash of the saved files matches
+  <code>.acadus/latex-state.json</code>, a file shared with PyCharm. An unsaved edit does not
+  mark it out of date until you save.</li>
+<li>Cmd or Ctrl+Shift+B collides with VS Code's build task, as described above.</li>
+<li>In an untrusted workspace Acadus starts no programs, so nothing compiles until
+  you trust the workspace. With remote development (SSH, WSL, containers) the
+  engine and <code>synctex</code> run on the remote machine and must be installed there.</li>
+</ul>
+  </article>
+  <nav class="pager"><a href="manifest.html"><span>previous</span>Manifest</a><a href="templates.html" style="text-align:right"><span>next</span>Templates</a></nav>
+</main>
+</div>
+</body>
+</html>

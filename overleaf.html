@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overleaf#: Acadus</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<div class="page">
+<nav class="rail" aria-label="Documentation">
+  <a class="brand" href="index.html"><span class="word">Acadus<span>.</span></span><span class="sub">VS Code extension 0.1.0 docs</span></a>
+  <a class="nav" href="index.html"><span class="n">01</span><span class="w">Overview</span></a>
+  <a class="nav" href="getting-started.html"><span class="n">02</span><span class="w">Getting started</span></a>
+  <a class="nav" href="concepts.html"><span class="n">03</span><span class="w">Concepts</span></a>
+  <a class="nav" href="artifacts.html"><span class="n">04</span><span class="w">Artifacts</span></a>
+  <a class="nav" href="running.html"><span class="n">05</span><span class="w">Running producers</span></a>
+  <a class="nav" href="experiments.html"><span class="n">06</span><span class="w">Experiments</span></a>
+  <a class="nav" href="manifest.html"><span class="n">07</span><span class="w">Manifest</span></a>
+  <a class="nav" href="manuscript.html"><span class="n">08</span><span class="w">Manuscript</span></a>
+  <a class="nav" href="templates.html"><span class="n">09</span><span class="w">Templates</span></a>
+  <a class="nav" href="overleaf.html" aria-current="page"><span class="n">10</span><span class="w">Overleaf</span></a>
+  <a class="nav" href="references.html"><span class="n">11</span><span class="w">References</span></a>
+  <a class="nav" href="knowledge-base.html"><span class="n">12</span><span class="w">Knowledge base</span></a>
+  <a class="nav" href="ideation.html"><span class="n">13</span><span class="w">Ideas and results</span></a>
+  <a class="nav" href="implementation.html"><span class="n">14</span><span class="w">Implementation</span></a>
+  <a class="nav" href="ai-rewrites.html"><span class="n">15</span><span class="w">AI rewrites</span></a>
+  <a class="nav" href="agents.html"><span class="n">16</span><span class="w">Agents</span></a>
+  <a class="nav" href="settings.html"><span class="n">17</span><span class="w">Settings</span></a>
+  <a class="nav" href="troubleshooting.html"><span class="n">18</span><span class="w">Troubleshooting</span></a>
+  <a class="nav" href="coming-from-pycharm.html"><span class="n">19</span><span class="w">Coming from PyCharm</span></a>
+  <div class="rail-foot"><a href="https://github.com/JetBrains-Research/acadus">Acadus for PyCharm</a><br><a href="https://github.com/JetBrains-Research/acadus-vscode">source on GitHub</a><br>Apache 2.0 licensed</div>
+</nav>
+<main>
+  <article class="doc">
+    <div class="eyebrow"><b>Overleaf</b><span>docs/user/overleaf.md</span></div>
+    <h1 id="overleaf">Overleaf<a class="anchor" href="#overleaf" title="Permanent link">#</a></h1>
+<p>An Overleaf project is backed by a plain git repository, so Acadus syncs the
+manuscript with that repository directly, with no Overleaf API and no extra
+service. Acadus runs the <code>git</code> program on your machine (on the remote machine
+in a remote window), so <code>git</code> must be on PATH.</p>
+<h2 id="connecting">Connecting<a class="anchor" href="#connecting" title="Permanent link">#</a></h2>
+<p><strong>Acadus: Connect to Overleaf…</strong> in the Command Palette, the <strong>Overleaf</strong> line
+of the Overview view, or right-click the manuscript root folder in the
+Explorer, <strong>Acadus &gt; Connect to Overleaf…</strong>.</p>
+<p>Acadus asks in two input boxes:</p>
+<table>
+<thead>
+<tr>
+<th>Box</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overleaf project</td>
+<td>The git URL from the Overleaf project menu (<strong>Git</strong>), the bare project id, or <code>https://git@git.overleaf.com/&lt;project id&gt;</code>. Each becomes <code>https://git.overleaf.com/&lt;project id&gt;</code></td>
+</tr>
+<tr>
+<td>Overleaf git token</td>
+<td>Overleaf's account-level git token, from the Overleaf account settings. It is kept in VS Code's secret storage (the system keychain) and never written to a project file or a setting. Leave it empty to use the token already stored for this project or for your account</td>
+</tr>
+</tbody>
+</table>
+<p>A pasted URL that carries the token (<code>https://git:&lt;token&gt;@git.overleaf.com/&lt;id&gt;</code>)
+works too: Acadus keeps the token and drops it from the URL.</p>
+<p>The remote URL is the workspace setting <code>acadus.overleaf.remoteUrl</code>
+(<code>.vscode/settings.json</code>) and the last synced commit is kept in the workspace
+state; the token never is a setting. Connecting also adds
+<code>.acadus/overleaf-shadow/</code> to <code>.gitignore</code>.</p>
+<h2 id="pulling-and-pushing">Pulling and pushing<a class="anchor" href="#pulling-and-pushing" title="Permanent link">#</a></h2>
+<p><strong>Acadus: Pull from Overleaf</strong> and <strong>Acadus: Push to Overleaf</strong>, which the
+Command Palette lists once a project is connected, the same entries on the
+manuscript root folder's <strong>Acadus</strong> submenu in the Explorer, or the links on
+the <strong>Overleaf</strong> line of the Overview view, which also shows the commit of the last sync. The
+submenu only appears on the folder that matches the <code>acadus.manuscript.root</code>
+setting. Both commands run under a progress notification with a Cancel button.
+A pull ends with <code>N file(s) updated from Overleaf.</code>, and a push with
+<code>Push finished. N files changed.</code> or <code>Push finished. Nothing had changed.</code> A
+push does not ask for confirmation.</p>
+<p>Sync goes through a hidden clone of the Overleaf project in
+<code>.acadus/overleaf-shadow/</code>, which is git-ignored. A push first fetches and
+merges Overleaf's changes. If both sides changed a file, it sends nothing and
+tells you which files are in conflict, with a <strong>Pull from Overleaf</strong> button
+that opens the conflict review below.</p>
+<p>A push leaves out LaTeX build files: <code>.aux</code>, <code>.log</code>, <code>.fls</code>, <code>.fdb_latexmk</code>,
+<code>.synctex.gz</code>, <code>.out</code>, <code>.toc</code>, <code>.lof</code>, <code>.lot</code>, <code>.bbl</code>, <code>.blg</code>, <code>.bcf</code>,
+<code>.run.xml</code>, <code>.nav</code>, <code>.snm</code>, <code>.vrb</code>, and a <code>.pdf</code> next to a <code>.tex</code> file of the
+same name. When the generated values file or declared figures live outside
+the manuscript root, the synced folder widens to their common ancestor, so
+those references still resolve in Overleaf's project.</p>
+<h3 id="pulling-automatically">Pulling automatically<a class="anchor" href="#pulling-automatically" title="Permanent link">#</a></h3>
+<p><code>acadus.overleaf.autoPullMinutes</code> (0 to 1440, 0 means manual only, workspace
+folder scope) pulls in the background. Changing the setting restarts the timer,
+and the first pull comes one interval later. A background pull shows no review
+and no summary, and skips a tick while another pull or push is running. Run
+<strong>Acadus: Pull from Overleaf</strong> to pull at once.</p>
+<h2 id="conflicts">Conflicts<a class="anchor" href="#conflicts" title="Permanent link">#</a></h2>
+<p>When both sides changed a file since the last sync, every conflicting file
+appears in one tab of the <a href="templates.html#the-review-editor">review editor</a>. Your
+local content is the current side and Overleaf's content the incoming side, and
+you accept or reject each change, file by file. A file added or removed
+entirely on one side has an <strong>Add this file</strong> or <strong>Delete this file</strong> control
+instead.</p>
+<ul>
+<li><strong>Apply Selected Changes</strong> writes what you assembled for each file. Accepting
+  nothing keeps your local version of a file, and that version goes out with the
+  next push.</li>
+<li><strong>Discard</strong> writes nothing and leaves the conflicts open. The next pull shows
+  them again, and a push sends nothing until they are resolved.</li>
+</ul>
+<p>Once a conflict is resolved it does not come back for a file until it changes
+again on either side. Files that are new locally, or changed only on Overleaf,
+sync without asking. <a href="templates.html">Templates</a> uses the same review for template
+migration.</p>
+<h2 id="for-agents">For agents<a class="anchor" href="#for-agents" title="Permanent link">#</a></h2>
+<p><code>acadus_overleaf_connect</code>, <code>acadus_overleaf_pull</code>, and <code>acadus_overleaf_push</code>
+do the same; <code>acadus_overleaf_show_conflict</code> shows both sides of a conflict
+and <code>acadus_overleaf_resolve_conflicts</code> settles it. A push asks you first.
+See <a href="agents.html">Agents</a>.</p>
+<h2 id="differences-from-pycharm">Differences from PyCharm<a class="anchor" href="#differences-from-pycharm" title="Permanent link">#</a></h2>
+<ul>
+<li>The token is a VS Code secret and the PyCharm password safe cannot be read, so
+  enter the token again when you connect. <strong>Acadus: Import Settings from PyCharm…</strong>
+  never imports it.</li>
+<li>Project state is split by VS Code's scopes: the URL and interval are workspace
+  settings and the last synced commit is workspace state. When VS Code has no
+  last synced commit and <code>.acadus/overleaf-shadow/</code> has a commit, that commit is
+  the base, so a project that PyCharm synced does not start with every file in
+  conflict.</li>
+<li>Discard keeps the conflicts open. The plugin moved its base past unresolved
+  conflicts, so a later push, or an automatic pull followed by a push, overwrote
+  the Overleaf edit without a prompt.</li>
+<li>A push that finds conflicts stops and points to the pull review. The plugin
+  reviews the conflicts inside the push and pushes again, up to five rounds.</li>
+<li>The review accepts or rejects each change. It has no editable side, so edit the
+  file afterwards to merge by hand.</li>
+<li>Git runs with terminal prompts off, so a missing or wrong token fails at once
+  with an error that does not contain the token. Folders reached through symbolic
+  links are not entered.</li>
+<li>The auto-pull timer follows later changes of the setting, and there is no <strong>Sync
+  now</strong> button: use the pull command.</li>
+<li>In an untrusted workspace Acadus starts no programs, so nothing syncs until you
+  trust the workspace.</li>
+</ul>
+  </article>
+  <nav class="pager"><a href="templates.html"><span>previous</span>Templates</a><a href="references.html" style="text-align:right"><span>next</span>References</a></nav>
+</main>
+</div>
+</body>
+</html>

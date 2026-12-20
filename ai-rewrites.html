@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI rewrites#: Acadus</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<div class="page">
+<nav class="rail" aria-label="Documentation">
+  <a class="brand" href="index.html"><span class="word">Acadus<span>.</span></span><span class="sub">VS Code extension 0.1.0 docs</span></a>
+  <a class="nav" href="index.html"><span class="n">01</span><span class="w">Overview</span></a>
+  <a class="nav" href="getting-started.html"><span class="n">02</span><span class="w">Getting started</span></a>
+  <a class="nav" href="concepts.html"><span class="n">03</span><span class="w">Concepts</span></a>
+  <a class="nav" href="artifacts.html"><span class="n">04</span><span class="w">Artifacts</span></a>
+  <a class="nav" href="running.html"><span class="n">05</span><span class="w">Running producers</span></a>
+  <a class="nav" href="experiments.html"><span class="n">06</span><span class="w">Experiments</span></a>
+  <a class="nav" href="manifest.html"><span class="n">07</span><span class="w">Manifest</span></a>
+  <a class="nav" href="manuscript.html"><span class="n">08</span><span class="w">Manuscript</span></a>
+  <a class="nav" href="templates.html"><span class="n">09</span><span class="w">Templates</span></a>
+  <a class="nav" href="overleaf.html"><span class="n">10</span><span class="w">Overleaf</span></a>
+  <a class="nav" href="references.html"><span class="n">11</span><span class="w">References</span></a>
+  <a class="nav" href="knowledge-base.html"><span class="n">12</span><span class="w">Knowledge base</span></a>
+  <a class="nav" href="ideation.html"><span class="n">13</span><span class="w">Ideas and results</span></a>
+  <a class="nav" href="implementation.html"><span class="n">14</span><span class="w">Implementation</span></a>
+  <a class="nav" href="ai-rewrites.html" aria-current="page"><span class="n">15</span><span class="w">AI rewrites</span></a>
+  <a class="nav" href="agents.html"><span class="n">16</span><span class="w">Agents</span></a>
+  <a class="nav" href="settings.html"><span class="n">17</span><span class="w">Settings</span></a>
+  <a class="nav" href="troubleshooting.html"><span class="n">18</span><span class="w">Troubleshooting</span></a>
+  <a class="nav" href="coming-from-pycharm.html"><span class="n">19</span><span class="w">Coming from PyCharm</span></a>
+  <div class="rail-foot"><a href="https://github.com/JetBrains-Research/acadus">Acadus for PyCharm</a><br><a href="https://github.com/JetBrains-Research/acadus-vscode">source on GitHub</a><br>Apache 2.0 licensed</div>
+</nav>
+<main>
+  <article class="doc">
+    <div class="eyebrow"><b>AI rewrites</b><span>docs/user/ai-rewrites.md</span></div>
+    <h1 id="ai-rewrites">AI rewrites<a class="anchor" href="#ai-rewrites" title="Permanent link">#</a></h1>
+<p>When a bound value changes enough that the sentence around it may no longer
+be accurate, Acadus asks an AI backend for a new wording and shows it as a
+diff to approve or reject. The value itself is always updated exactly; only
+the wording is optional. This page covers the backends and where their
+configuration comes from.</p>
+<h2 id="backends">Backends<a class="anchor" href="#backends" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Code CLI</strong> (default)</td>
+<td>Runs the <code>claude</code> CLI headlessly, with whatever Claude Code login the machine has. No API key</td>
+</tr>
+<tr>
+<td><strong>HTTP</strong></td>
+<td>Any OpenAI-compatible chat-completions endpoint (OpenRouter, OpenAI, a local Ollama), with an API key. Runs as a <code>rewrite</code> job on the <code>openai-compatible</code> engine</td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>No rewrites: the old number is replaced by the new one and nothing else changes</td>
+</tr>
+</tbody>
+</table>
+<p>Pick one with <code>acadus.ai.backend</code> in the Settings editor (user scope; search
+"acadus ai"); a project can override it in HOCON (below). Math, commands,
+citations, and references in the passage are protected, so the model only
+changes prose. The model sees the paragraph around the value, up to the
+neighbouring blank lines, together with the old and new value and the other
+tracked values in that paragraph. The <code>acadus.ai.context</code> key (<code>"sentence"</code> by
+default, or <code>"paragraph"</code>) exists, but the regeneration flow already sends the
+whole paragraph, so it changes nothing there.</p>
+<p>Both model backends run as <code>rewrite</code> jobs of the agent layer, so the engine and
+model also come from the <code>rewrite</code> row of <code>acadus.agents.roles</code>
+(<a href="settings.html#agents">Settings</a>). With no row, the backend picks the engine
+(<code>claude-cli</code> or <code>openai-compatible</code>) and its own model setting applies, as
+before. A row can name <code>codex-cli</code> or another installed engine instead.</p>
+<p>When the backend is unavailable or returns something unusable, Acadus falls
+back to the plain substitution and shows a notification with the reason, once
+per distinct reason in a session. The manuscript is never left half-changed.</p>
+<h2 id="approving-a-rewrite">Approving a rewrite<a class="anchor" href="#approving-a-rewrite" title="Permanent link">#</a></h2>
+<p>After a regeneration, each proposed rewrite opens in VS Code's diff editor,
+titled "Review rewrite in <code>&lt;file&gt;</code>", with the current paragraph on the left and
+the proposed one on the right. A modal asks you to <strong>Approve</strong> or <strong>Reject</strong>.
+The rewrite is approved or rejected whole. Approve
+applies it as one undoable edit and saves the file. When the paragraph changed
+since it was proposed, Acadus skips it and says <code>Rewrite skipped: &lt;reason&gt;</code>. A
+rewrite that equals the original is not shown. A summary closes the flow:
+<code>Regenerated 1 producer, 1 artifact updated, 1 rewrite proposed</code>, or, when the
+backend ran and found nothing to reword, <code>AI rewrite checked 1 passage, no
+wording change needed</code>.</p>
+<h2 id="configuration-layers">Configuration layers<a class="anchor" href="#configuration-layers" title="Permanent link">#</a></h2>
+<p>Settings come from four places; the first that sets a key wins:</p>
+<ol>
+<li><code>.acadus/acadus.conf</code>, in the project and committed to git. <strong>Never</strong> put
+   an API key here; Acadus ignores one in this file.</li>
+<li><code>~/.acadus/acadus.conf</code>, for your user on this machine. With remote
+   development this is the home folder of the remote machine.</li>
+<li>The Settings editor: <code>acadus.ai.backend</code>, <code>acadus.ai.http.baseUrl</code>,
+   <code>acadus.ai.http.model</code>, <code>acadus.ai.claudeCli.model</code>, and the Claude CLI path
+   <code>acadus.agents.claudeCli.executablePath</code>.</li>
+<li>The bundled defaults: the HTTP model <code>openai/gpt-4o-mini</code>, 60 second
+   timeouts, temperature 0.2, and 400 max tokens.</li>
+</ol>
+<p>With no <code>provider</code> in either file, the backend from the Settings editor
+applies. <strong>Change Paper Template…</strong> ignores the <code>acadus.ai</code> keys in these files.
+Its engine and model come from the <code>template-migration</code> row, and <code>claude-cli</code>
+(the default) uses the Claude CLI path from the settings.</p>
+<p>A project file:</p>
+<pre><code>acadus {
+  ai {
+    provider = &quot;claude-cli&quot;   # &quot;claude-cli&quot;, &quot;http&quot;, or &quot;none&quot;
+    context = &quot;paragraph&quot;     # &quot;sentence&quot; (default) or &quot;paragraph&quot;
+    claude-cli {
+      executable-path = &quot;claude&quot;
+      model = &quot;claude-sonnet-5&quot;
+      request-timeout-seconds = 60
+    }
+  }
+}
+</code></pre>
+<p>A user file switching to HTTP:</p>
+<pre><code>acadus {
+  ai {
+    provider = &quot;http&quot;
+    http {
+      base-url = &quot;https://openrouter.ai/api/v1&quot;
+      model = &quot;openai/gpt-4o-mini&quot;
+      api-key = &quot;sk-or-...&quot;   # the user file only
+    }
+  }
+}
+</code></pre>
+<p>The same files hold other project settings, such as
+<code>acadus.knowledge-base.path</code> (<a href="knowledge-base.html">Knowledge base</a>).</p>
+<h2 id="the-api-key">The API key<a class="anchor" href="#the-api-key" title="Permanent link">#</a></h2>
+<p>Only the HTTP backend needs one. Acadus looks in this order:</p>
+<ol>
+<li>the <code>ACADUS_API_KEY</code> environment variable;</li>
+<li>the <code>OPENAI_API_KEY</code> environment variable;</li>
+<li><code>acadus.ai.http.api-key</code> in <code>~/.acadus/acadus.conf</code>;</li>
+<li>the key stored in VS Code's secret storage (the system keychain), set with
+   <strong>Acadus: Set AI Rewrite API Key…</strong>. An empty entry removes it.</li>
+</ol>
+<p>The environment variables are read from the environment of the VS Code window,
+which for a remote window is the remote machine's.</p>
+<p><strong>Acadus: Test AI Rewrite Connection</strong> sends one token to the configured endpoint and shows <code>OK: HTTP 200</code>,
+<code>Error: HTTP 401</code>, or the reason. It asks you to fill in the base URL, model, and key when one is missing.
+<strong>Acadus: Check Agent Engine…</strong> does the same check for the Claude Code CLI and the other engines.</p>
+<h2 id="endpoints">Endpoints<a class="anchor" href="#endpoints" title="Permanent link">#</a></h2>
+<p>There is no built-in endpoint: with neither <code>acadus.ai.http.baseUrl</code> nor
+<code>acadus.ai.http.base-url</code> set, rewrites fall back to substitution, with a
+notification.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Base URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter</td>
+<td><code>https://openrouter.ai/api/v1</code></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td><code>https://api.openai.com/v1</code></td>
+</tr>
+<tr>
+<td>A local Ollama</td>
+<td><code>http://localhost:11434/v1</code></td>
+</tr>
+</tbody>
+</table>
+<p>A local model needs some non-empty API key all the same, for example
+<code>ACADUS_API_KEY=ollama</code>, since the HTTP backend does not run without one.</p>
+<h2 id="differences-from-pycharm">Differences from PyCharm<a class="anchor" href="#differences-from-pycharm" title="Permanent link">#</a></h2>
+<ul>
+<li>In an untrusted workspace Acadus starts no programs and ignores the settings
+  that choose one (<code>acadus.agents.claudeCli.executablePath</code>,
+  <code>acadus.agents.codex.executablePath</code>), so the Claude CLI backend cannot run
+  until you trust the workspace.</li>
+<li>The backend, endpoint, model, and CLI model settings are user settings, not
+  per project. A project overrides them in <code>.acadus/acadus.conf</code>, as before.</li>
+<li>The API key goes to VS Code's secret storage. The PyCharm password safe cannot
+  be read from VS Code, so enter the key again; <strong>Acadus: Import Settings from
+  PyCharm…</strong> never imports keys.</li>
+<li>A rewrite is approved whole in a diff editor and a modal. The plugin shows a
+  dialog with two panes.</li>
+<li>A model reply that fails validation (empty, missing the new value, or dropping a
+  protected span) falls back to substituting the value, as a timeout does. The
+  plugin kept the unchanged paragraph in these three cases and so proposed
+  nothing.</li>
+<li>A rewrite never fails a regeneration. If the call throws, Acadus logs it, the
+  values file and fingerprint are still written, and the paragraph counts as
+  attempted.</li>
+</ul>
+  </article>
+  <nav class="pager"><a href="implementation.html"><span>previous</span>Implementation</a><a href="agents.html" style="text-align:right"><span>next</span>Agents</a></nav>
+</main>
+</div>
+</body>
+</html>
